@@ -1,0 +1,19 @@
+[project]
+name = "pixel-toolbox"
+version = "0.1.0"
+description = "像素画素材工具箱：切图 / 调色板 / 图集打包"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = []
+
+[project.scripts]
+pixel-toolbox = "pixel_toolbox:main"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.5",
+]
