@@ -17,3 +17,7 @@ build-backend = "uv_build"
 dev = [
     "ruff>=0.17.5",
 ]
+
+[[tool.uv.index]]
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+default = true
