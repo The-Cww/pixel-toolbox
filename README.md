@@ -25,4 +25,4 @@ uv run python -c "from pixel_toolbox.palette import load_gpl, nearest; p = load_
 - [x] `.gpl` 解析 + 最近色查找
 - [ ] 图集切图（按网格 / 按标记）
 - [ ] 图集打包（TexturePacker JSON 格式）
-- [ ] `palette show` 命令行子命令
+- [x] `palette show` 命令行子命令
