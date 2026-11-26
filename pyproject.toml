@@ -4,7 +4,9 @@ version = "0.1.0"
 description = "像素画素材工具箱：切图 / 调色板 / 图集打包"
 readme = "README.md"
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "pillow>=13.0.0",
+]
 
 [project.scripts]
 pixel-toolbox = "pixel_toolbox:main"

@@ -1,7 +1,7 @@
 import sys
 from pathlib import Path
 
-from .palette import load_gpl,nearest
+from .palette import load_gpl, nearest
 
 
 def _swatch(c, use_color: bool) -> str:
@@ -11,6 +11,7 @@ def _swatch(c, use_color: bool) -> str:
         return f"{block} {c.hex} {c.name}"
     return f"{c.hex} {c.name}"
 
+
 def main() -> int:
     args = sys.argv[1:]
 
@@ -19,16 +20,16 @@ def main() -> int:
         return 1
 
     rest = args[1:]
-    if not rest:                                        # ① 补回守卫
+    if not rest:  # ① 补回守卫
         print("用法：pixel-toolbox palette {show|nearest} <文件.gpl> [R G B]")
         return 1
 
-    use_color = sys.stdout.isatty() and "--plain" not in args   # ② 一行搞定
+    use_color = sys.stdout.isatty() and "--plain" not in args  # ② 一行搞定
 
     if rest[0] == "show":
         path = rest[1] if len(rest) > 1 else "tests/fixtures/palette.gpl"
         if not Path(path).exists():
-            print(f'错误：文件不存在 {path}')
+            print(f"错误：文件不存在 {path}")
             return 1
         colors = load_gpl(path)
         print(f"{path}: {len(colors)} 色")
@@ -39,7 +40,7 @@ def main() -> int:
     if rest[0] == "nearest":
         path = rest[1]
         if not Path(path).exists():
-            print(f'错误：文件不存在 {path}')
+            print(f"错误：文件不存在 {path}")
             return 1
         r, g, b = int(rest[2]), int(rest[3]), int(rest[4])
         hit = nearest(load_gpl(path), (r, g, b))

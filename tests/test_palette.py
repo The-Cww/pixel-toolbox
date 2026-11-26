@@ -1,8 +1,7 @@
 from pathlib import Path
 
 import pytest
-
-from pixel_toolbox.palette import load_gpl,nearest
+from pixel_toolbox.palette import load_gpl, nearest
 
 GPL = Path(__file__).parent / "fixtures" / "palette.gpl"
 
@@ -24,7 +23,7 @@ def test_nearest_known():
 def test_nearest_returns_self():
     p = load_gpl(GPL)
     for c in p:
-        assert nearest(p, (c.r, c.g, c.b)) == c      # 每个色都必须找到它自己
+        assert nearest(p, (c.r, c.g, c.b)) == c  # 每个色都必须找到它自己
 
 
 def test_empty_palette_raises():
