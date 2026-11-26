@@ -1,6 +1,7 @@
 from pathlib import Path
 
 import pytest
+
 from pixel_toolbox.palette import load_gpl, nearest
 
 GPL = Path(__file__).parent / "fixtures" / "palette.gpl"
