@@ -20,11 +20,11 @@ def main() -> int:
         return 1
 
     rest = args[1:]
-    if not rest:  # ① 补回守卫
+    if not rest:
         print("用法：pixel-toolbox palette {show|nearest} <文件.gpl> [R G B]")
         return 1
 
-    use_color = sys.stdout.isatty() and "--plain" not in args  # ② 一行搞定
+    use_color = sys.stdout.isatty() and "--plain" not in args
 
     if rest[0] == "show":
         path = rest[1] if len(rest) > 1 else "tests/fixtures/palette.gpl"
