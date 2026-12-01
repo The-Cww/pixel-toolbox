@@ -1,4 +1,3 @@
-
 import pytest
 from PIL import Image
 
@@ -31,17 +30,12 @@ def test_trim_invalid_cell_raises(tmp_path):
         slice_trim(src, 0, 48, tmp_path / "out")
 
 
-def test_trim_row_major_order(tmp_path):
+def test_trim_row_major_order(sheet2x2, tmp_path):
     """2×2 图集：帧顺序必须是行优先（红绿蓝黄）"""
-    colors = [(255, 0, 0, 255), (0, 255, 0, 255), (0, 0, 255, 255), (255, 255, 0, 255)]
-    src = tmp_path / "order.png"
-    im = Image.new("RGBA", (72, 96), (0, 0, 0, 0))
-    for i, color in enumerate(colors):
-        row, col = divmod(i, 2)
-        for y in range(12, 36):
-            for x in range(12, 36):
-                im.putpixel((col * 36 + x, row * 48 + y), color)
-    im.save(src)
+    src, colors = sheet2x2
+    paths = slice_trim(src, 36, 48, tmp_path / "out")
+    got = [Image.open(p).convert("RGBA").getpixel((3, 3)) for p in paths]
+    assert got == colors
 
     paths = slice_trim(src, 36, 48, tmp_path / "out")
     got = [Image.open(p).convert("RGBA").getpixel((3, 3)) for p in paths]
@@ -59,3 +53,11 @@ def test_trim_rgb_sheet_without_alpha(tmp_path):
 
     paths = slice_trim(src, 36, 48, tmp_path / "out")
     assert len(paths) == 2
+
+
+@pytest.mark.parametrize("cell_w,cell_h", [(0, 48), (36, 0), (-1, 48), (36, 100)])
+def test_bad_cell_size_raises(tmp_path, cell_w, cell_h):
+    src = tmp_path / "any.png"
+    Image.new("RGBA", (72, 48), (255, 255, 255, 255)).save(src)
+    with pytest.raises(ValueError):
+        slice_trim(src, cell_w, cell_h, tmp_path / "out")
