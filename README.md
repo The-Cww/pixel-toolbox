@@ -7,10 +7,21 @@
 
 - 2026-11-19 项目骨架（uv + ruff + src 布局）
 - 2026-11-23 调色板模块：解析 `.gpl`、按 RGB 找最近色，6 个测试
+- 2026-12-02 CLI 三子命令分发表 + `slice` / `atlas` 接入 + logging，21 个测试
+- 2026-12-05 错误路径中文提示、`--help` 入口、README 演示段
 
 ## 为什么做这个
 
 GameJam 只有 16 天，素材准备是最容易失控的一环：分辨率不统一、颜色跑偏、图集拼错，每次都要手工返工。这个工具把这几个动作固定成命令，让素材阶段可重复
+
+## 安装
+
+```powershell
+git clone https://github.com/The-Cww/pixel-toolbox.git
+cd pixel-toolbox
+uv sync
+uv run pixel-toolbox --help
+```
 
 ## 用法
 
@@ -55,6 +66,7 @@ tests/fixtures/idle_sheet.png → 4 帧，输出到 out
 ## 路线
 
 - [x] `.gpl` 解析 + 最近色查找
-- [ ] 图集切图（按网格 / 按标记）
-- [ ] 图集打包（TexturePacker JSON 格式）
-- [x] `palette show` 命令行子命令
+- [x] `palette show` / `palette nearest` 命令行子命令
+- [x] 图集切图（按网格）
+- [x] 图集打包（PNG + 同名 `.json` 元数据）
+- [ ] 按标记切图（Aseprite 的 tag / slice）
