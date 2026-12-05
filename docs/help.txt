@@ -1,0 +1,16 @@
+像素素材工具箱 · pixel-toolbox
+
+用法：pixel-toolbox <子命令> [参数...]
+
+子命令：
+  palette show <文件.gpl>                   列出调色板（终端里带色块预览）
+  palette nearest <文件.gpl> <R> <G> <B>    找调色板里最接近的颜色
+  slice <图集.png> <格宽> <格高> <输出目录>  按网格切成单帧 PNG
+  atlas <帧目录> <输出.png> [列数]           合成图集 + 同名 .json
+
+可直接复制：
+  pixel-toolbox palette show tests/fixtures/palette.gpl
+  pixel-toolbox slice tests/fixtures/idle_sheet.png 36 48 out/
+  pixel-toolbox atlas out/ atlas.png
+
+参数不足时自动打印本说明（退出码 1）。

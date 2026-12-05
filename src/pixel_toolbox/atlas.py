@@ -9,7 +9,7 @@ from PIL import Image
 def build_atlas(frames: list[Path], out_png: Path, cols: int | None = None) -> dict:
     """把同尺寸的帧按网格拼成一张图，返回可写成 JSON 的字典"""
     if not frames:
-        raise ValueError("无帧")
+        raise ValueError("目录里没有 png 文件")
     ims = [Image.open(p).convert("RGBA") for p in frames]
     w, h = ims[0].size
     if any(im.size != (w, h) for im in ims):
